@@ -1,0 +1,2 @@
+﻿src/app/auth/login/page.tsx(7,35): error TS2305: Module '"lucide-react"' has no exported member 'Github'.
+src/components/Trading/TradingChart.tsx(38,32): error TS2339: Property 'addCandlestickSeries' does not exist on type 'IChartApi'.

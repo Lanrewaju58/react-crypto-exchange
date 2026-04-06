@@ -1,0 +1,237 @@
+/* PayNa Design System - Binance & KuCoin Inspired */
+:root {
+  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+
+  /* Theme: Dark (Professional Exchange - Matte Shark) */
+  --bg-primary: #0b0e11;      /* Binance Shark Deep */
+  --bg-secondary: #181a20;    /* Matte Deep Black */
+  --bg-tertiary: #1e2329;     /* Solid Border Gray */
+  --text-primary: #eaecef;
+  --text-secondary: #848e9c;
+  --accent-primary: #fcd535;  /* Binance Gold */
+  --accent-secondary: #474d57;
+  --success: #0ecb81;         /* Pro Green */
+  --danger: #f6465d;          /* Pro Red */
+  --border-color: #1e2329;    /* Tighter border color */
+  --glass-bg: rgba(30, 35, 41, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+  --font-tabular: 'Inter', 'Roboto Mono', monospace;
+}
+
+.theme-light {
+  /* Theme: Light (KuCoin Lite White & Teal) */
+  --bg-primary: #f5f7f9;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f0f2f5;
+  --text-primary: #1e2329;
+  --text-secondary: #707a8a;
+  --accent-primary: #00a65f;  /* KuCoin Green */
+  --accent-secondary: #eaecef;
+  --success: #00a65f;
+  --danger: #cf304a;
+  --border-color: rgba(0, 0, 0, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.05);
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-main);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.1s ease;
+  font-variant-numeric: tabular-nums;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .box-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Layout */
+.flex { display: flex; }
+.flex-column { flex-direction: column; }
+.flex-1 { flex: 1; }
+.flex-center { align-items: center; justify-content: center; }
+.flex-v-center { align-items: center; }
+.flex-space-between { justify-content: space-between; }
+.flex-destroy { flex-wrap: wrap; }
+
+.full-height { height: 100vh; }
+.full-width { width: 100%; }
+
+.navbar {
+  width: 250px;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border-color);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  padding: 32px;
+  overflow-y: auto;
+}
+
+/* Components */
+.box {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px; /* Tighter for a Pro look */
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+}
+
+.box-title {
+  font-size: 1.15rem;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.box-content {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+/* Typography Helpers */
+.gray { color: var(--text-secondary); }
+.green { color: var(--success); }
+.red { color: var(--danger); }
+.no-select { user-select: none; }
+
+/* Interactive Elements */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 8px; /* Exchange standard */
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.button:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button-brand { background: var(--accent-primary); color: #000; } /* Binance/PayNa Yellow focus */
+.button-green { background: var(--success); color: white; }
+.button-red { background: var(--danger); color: white; }
+.button-outline { background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); }
+.button-outline:hover { background: var(--bg-tertiary); border-color: var(--accent-primary); }
+
+/* Navigation Buttons */
+.navbar-button {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 10px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.navbar-button i {
+  margin-right: 12px;
+  font-size: 22px;
+}
+
+.navbar-button:hover {
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+}
+
+.navbar-button.active {
+  background: var(--bg-tertiary);
+  color: var(--accent-primary);
+}
+
+/* Data Table (Exchange Style) */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 12px 16px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.data-table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.9rem;
+}
+
+.data-table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Skeleton Loading */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--accent-secondary) 50%, var(--bg-tertiary) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* Animations */
+.fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* PayNa Specific Branded Elements */
+.brand-gradient {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, #fff7d6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

@@ -1,94 +1,36 @@
-# React Crypto Exchange Template
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-Are you ready to dive into the world of cryptocurrency trading? Look no further! This React Crypto Exchange Template is designed to provide a solid foundation for building a comprehensive cryptocurrency exchange platform. With its sleek and modern design, this template is perfect for anyone looking to create a user-friendly and intuitive trading experience.
+## Getting Started
 
-**Key Features**
+First, run the development server:
 
-- **Real-time Market Data**: Stay up-to-date with the latest market trends and prices.
-- **User Profile Management**: Manage your account, view transaction history, and track your portfolio.
-- **Secure Transactions**: Execute trades with confidence using our secure transaction processing system.
-- **Multi-Currency Support**: Trade with a variety of cryptocurrencies and fiat currencies.
-- **Responsive Design**: Accessible on any device, ensuring a seamless user experience across all platforms.
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
 
-**Why Choose This Template?**
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-- **Easy Customization**: Tailor the template to fit your brand's unique style and needs.
-- **Fast Development**: Get your exchange up and running quickly with our pre-built components and features.
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-**Get Started Today!**
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-Explore the demo, review the code, and start building your cryptocurrency exchange platform with React Crypto Exchange Template.
+## Learn More
 
-## Support this project
+To learn more about Next.js, take a look at the following resources:
 
-You are free to download, change and use it anywhere. I will regularly update this template with new resources and pages I found on the web. Don't hesitate to participate by sending a PR! Maybe your first on Github :)
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-If you like this resource, please follow me on GitHub. Thank you!
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Demo
+## Deploy on Vercel
 
-[https://react-crypto-exchange-nine.vercel.app/](https://react-crypto-exchange-nine.vercel.app/)
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-## Screenshots
-
-![Dashboard](https://github.com/cenksari/react-crypto-exchange/blob/master/screenshots/1-dashboard.png?raw=true)
-
-![Profile](https://github.com/cenksari/react-crypto-exchange/blob/master/screenshots/2-profile.png?raw=true)
-
-![Deposit](https://github.com/cenksari/react-crypto-exchange/blob/master/screenshots/3-deposit.png?raw=true)
-
-![Transactions](https://github.com/cenksari/react-crypto-exchange/blob/master/screenshots/4-transactions.png?raw=true)
-
-![Market](https://github.com/cenksari/react-crypto-exchange/blob/master/screenshots/5-market.png?raw=true)
-
-![Signin](https://github.com/cenksari/react-crypto-exchange/blob/master/screenshots/6-signin.png?raw=true)
-
-![Signup](https://github.com/cenksari/react-crypto-exchange/blob/master/screenshots/7-signup.png?raw=true)
-
-## Installation
-
-1. Clone the project:
-
-   ```bash
-   git clone https://github.com/cenksari/react-crypto-exchange.git
-   ```
-
-2. Navigate to the project directory:
-
-   ```bash
-   cd react-crypto-exchange
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-   or
-
-   ```bash
-   yarn install
-   ```
-
-4. Start the application:
-
-   ```bash
-   npm start
-   ```
-
-## Usage
-
-Once the application is started, navigate to [http://localhost:3000](http://localhost:3000) in your browser to test application.
-
-## Contributing
-
-If you would like to contribute, please create a new branch and submit a pull request with your changes. Review may be needed before acceptance.
-
-## Authors
-
-@cenksari
-
-## License
-
-MIT
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

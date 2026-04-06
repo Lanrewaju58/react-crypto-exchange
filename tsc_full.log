@@ -1,0 +1,6 @@
+﻿src/app/(main)/settings/page.tsx(140,19): error TS2304: Cannot find name 'Plus'.
+src/app/admin/page.tsx(143,26): error TS2304: Cannot find name 'MessageSquare'.
+src/app/auth/login/page.tsx(7,35): error TS2305: Module '"lucide-react"' has no exported member 'Github'.
+src/app/auth/login/page.tsx(7,43): error TS2724: '"lucide-react"' has no exported member named 'Chrome'. Did you mean 'Home'?
+src/components/Trading/TradingChart.tsx(3,46): error TS2305: Module '"lightweight-charts"' has no exported member 'CandleData'.
+src/components/Trading/TradingChart.tsx(38,32): error TS2339: Property 'addCandlestickSeries' does not exist on type 'IChartApi'.

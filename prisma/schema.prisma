@@ -1,0 +1,221 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id             String    @id @default(uuid())
+  email          String?   @unique
+  phone          String?   @unique
+  passwordHash   String
+  name           String?
+  username       String?   @unique
+  avatar         String?
+  role           String    @default("USER") // USER, ADMIN
+  kycLevel       Int       @default(0) // 0: None, 1: Basic, 2: ID, 3: Address
+  totpSecret     String?
+  totpEnabled    Boolean   @default(false)
+  referralCode   String?   @unique
+  referredBy     String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  wallets        Wallet[]
+  kycDocuments   KYCDocument[]
+  paymentMethods PaymentMethod[]
+  notifications  Notification[]
+  merchant       Merchant?
+
+  spotOrders     SpotOrder[]
+  p2pAds         P2PAd[]
+  p2pOrdersAsBuyer  P2POrder[] @relation("BuyerOrders")
+  p2pOrdersAsSeller P2POrder[] @relation("SellerOrders")
+  p2pMessages    P2PMessage[]
+}
+
+model KYCDocument {
+  id           String   @id @default(uuid())
+  userId       String
+  level        Int
+  documentType String   // PASSPORT, DRIVERS_LICENSE, ID_CARD, UTILITY_BILL, SELFIE
+  documentUrl  String
+  status       String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Asset {
+  id        String   @id @default(uuid())
+  symbol    String   @unique // BTC, ETH, USDT
+  name      String
+  icon      String?
+  type      String   @default("CRYPTO") // CRYPTO, FIAT
+  decimals  Int      @default(8)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  wallets   Wallet[]
+  p2pAds    P2PAd[]
+}
+
+model Wallet {
+  id        String   @id @default(uuid())
+  userId    String
+  assetId   String
+  balance   Float    @default(0)
+  frozen    Float    @default(0)
+  address   String?  @unique // Mock address for deposits
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  asset     Asset    @relation(fields: [assetId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, assetId])
+}
+
+model Transaction {
+  id          String   @id @default(uuid())
+  walletId    String
+  type        String   // DEPOSIT, WITHDRAWAL, TRANSFER, SPOT_TRADE, P2P_TRADE
+  amount      Float
+  fee         Float    @default(0)
+  status      String   // PENDING, COMPLETED, FAILED
+  txHash      String?
+  metadata    String?  // JSON string for extra details
+  createdAt   DateTime @default(now())
+}
+
+model SpotOrder {
+  id          String   @id @default(uuid())
+  userId      String
+  pair        String   // BTC/USDT
+  type        String   // BUY, SELL
+  orderType   String   // MARKET, LIMIT, STOP_LIMIT
+  price       Float?
+  amount      Float
+  filled      Float    @default(0)
+  status      String   // OPEN, PARTIAL, FILLED, CANCELED
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user        User     @relation(fields: [userId], references: [id])
+}
+
+model Merchant {
+  id             String   @id @default(uuid())
+  userId         String   @unique
+  tier           String   @default("REGULAR") // REGULAR, PRO, VERIFIED
+  status         String   @default("ACTIVE")
+  completionRate Float    @default(100)
+  totalOrders    Int      @default(0)
+  totalVolume    Float    @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PaymentMethod {
+  id            String   @id @default(uuid())
+  userId        String
+  type          String   // BANK_TRANSFER, MOBILE_MONEY, PAYPAL
+  providerName  String   // e.g. "GTBank", "M-Pesa"
+  accountName   String
+  accountNumber String
+  details       String?  // Additional JSON info
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model P2PAd {
+  id             String   @id @default(uuid())
+  userId         String
+  assetId        String
+  fiat           String   // NGN, USD
+  type           String   // BUY, SELL (From maker's perspective)
+  priceType      String   @default("FIXED") // FIXED, FLOATING
+  price          Float
+  minLimit       Float
+  maxLimit       Float
+  terms          String?
+  paymentWindow  Int      @default(15) // minutes
+  status         String   @default("ACTIVE") // ACTIVE, OFFLINE, CLOSED
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user           User     @relation(fields: [userId], references: [id])
+  asset          Asset    @relation(fields: [assetId], references: [id])
+  orders         P2POrder[]
+}
+
+model P2POrder {
+  id            String   @id @default(uuid())
+  adId          String
+  buyerId       String
+  sellerId      String
+  assetAmount   Float
+  fiatAmount    Float
+  price         Float
+  status        String   @default("PENDING") // PENDING, PAID, RELEASED, CANCELLED, DISPUTED
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  ad            P2PAd    @relation(fields: [adId], references: [id])
+  buyer         User     @relation("BuyerOrders", fields: [buyerId], references: [id])
+  seller        User     @relation("SellerOrders", fields: [sellerId], references: [id])
+  messages      P2PMessage[]
+  disputes      P2PDispute[]
+}
+
+model P2PMessage {
+  id        String   @id @default(uuid())
+  orderId   String
+  senderId  String
+  text      String
+  mediaUrl  String?
+  createdAt DateTime @default(now())
+
+  order     P2POrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  sender    User     @relation(fields: [senderId], references: [id])
+}
+
+model P2PDispute {
+  id          String   @id @default(uuid())
+  orderId     String
+  reason      String
+  status      String   @default("OPEN") // OPEN, RESOLVED_BUYER, RESOLVED_SELLER
+  resolution  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  order       P2POrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  title     String
+  body      String
+  type      String   @default("SYSTEM") // SYSTEM, TRADE, SECURITY
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AdminLog {
+  id        String   @id @default(uuid())
+  adminId   String
+  action    String
+  targetId  String?
+  details   String?  // JSON
+  createdAt DateTime @default(now())
+}
