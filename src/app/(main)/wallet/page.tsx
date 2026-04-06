@@ -1,7 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import { Button } from '@/components/UI/Button';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/UI/Card';
+import { Card } from '@/components/UI/Card';
 import { Badge } from '@/components/UI/Badge';
 import { Input } from '@/components/UI/Input';
 import { Wallet, ArrowDownToLine, ArrowUpFromLine, History, Search, Eye, EyeOff, ShieldCheck, PieChart } from 'lucide-react';

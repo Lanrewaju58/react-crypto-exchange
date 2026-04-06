@@ -1,17 +1,17 @@
 'use client';
 import React, { useState } from 'react';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/UI/Card';
+import { Card } from '@/components/UI/Card';
 import { Button } from '@/components/UI/Button';
 import { Input } from '@/components/UI/Input';
 import { Badge } from '@/components/UI/Badge';
 import { 
   User, Shield, Key, Bell, CreditCard, 
-  Globe, Moon, Smartphone, Mail, Lock, CheckCircle2, AlertTriangle, SmartphoneIcon, Plus
+  Globe, Lock, CheckCircle2, AlertTriangle, Smartphone, Plus
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export default function SettingsPage() {
-  const [activeSection, setActiveSection] = useState<'profile' | 'security' | 'payment'>('profile');
+  const [activeSection, setActiveSection] = useState<'profile' | 'security' | 'payment' | 'notifications' | 'preferences'>('profile');
 
   return (
     <div className="p-6 max-w-7xl mx-auto w-full flex flex-col lg:flex-row gap-8">
@@ -26,7 +26,7 @@ export default function SettingsPage() {
         ].map((item) => (
           <button
             key={item.id}
-            onClick={() => setActiveSection(item.id as any)}
+            onClick={() => setActiveSection(item.id as 'profile' | 'security' | 'payment' | 'notifications' | 'preferences')}
             className={cn(
               "flex items-center gap-3 w-full px-4 py-3 rounded-md transition-all text-sm font-bold uppercase tracking-widest",
               activeSection === item.id ? "bg-accent/10 text-accent border border-accent/20" : "text-textSecondary hover:bg-panelHover hover:text-textPrimary"
@@ -82,7 +82,7 @@ export default function SettingsPage() {
                   </div>
                   <div className="space-y-3">
                      <div className="w-10 h-10 rounded bg-accent/10 flex items-center justify-center text-accent">
-                        <SmartphoneIcon className="w-6 h-6" />
+                        <Smartphone className="w-6 h-6" />
                      </div>
                      <h3 className="text-lg font-bold tracking-tight">Authenticator App</h3>
                      <p className="text-xs text-textSecondary font-medium leading-relaxed">Used for login, withdrawal, and sensitive security modifications. Highly recommended for institutional security.</p>
@@ -148,7 +148,7 @@ export default function SettingsPage() {
                </div>
                <div className="max-w-xs space-y-2">
                   <h3 className="text-lg font-bold tracking-tight italic">Vault Empty</h3>
-                  <p className="text-xs text-textSecondary font-bold leading-relaxed uppercase">You haven't configured any fiat settlement channels yet. Add a bank account or wallet to start P2P trading.</p>
+                  <p className="text-xs text-textSecondary font-bold leading-relaxed uppercase">You haven&apos;t configured any fiat settlement channels yet. Add a bank account or wallet to start P2P trading.</p>
                </div>
                <Button variant="secondary" size="sm" className="mt-4 uppercase tracking-widest font-black text-[0.65rem] border-dashed">Initialize Onramp</Button>
             </Card>

@@ -4,7 +4,7 @@ import { Button } from '@/components/UI/Button';
 import { Input } from '@/components/UI/Input';
 import { Badge } from '@/components/UI/Badge';
 import { Card } from '@/components/UI/Card';
-import { Search, Filter, ChevronDown, CheckCircle2, Zap, Clock } from 'lucide-react';
+import { Filter, ChevronDown, CheckCircle2, Zap, Clock } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 // Mock Data for P2P Ads
@@ -68,7 +68,7 @@ const mockAds = [
 export default function P2PMarketplace() {
   const [activeTab, setActiveTab] = useState<'buy' | 'sell'>('buy');
   const [activeAsset, setActiveAsset] = useState('USDT');
-  const [activeFiat, setActiveFiat] = useState('NGN');
+  const [activeFiat] = useState('NGN');
 
   const assets = ['USDT', 'BTC', 'ETH', 'BNB', 'SOL'];
 

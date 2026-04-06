@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { Button } from '@/components/UI/Button';
 import { Input } from '@/components/UI/Input';
-import { GraduationCap, Wallet2, Info } from 'lucide-react';
+import { Wallet2, Info } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 /**

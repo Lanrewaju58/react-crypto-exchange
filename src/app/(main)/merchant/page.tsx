@@ -4,14 +4,14 @@ import { Button } from '@/components/UI/Button';
 import { Card } from '@/components/UI/Card';
 import { Badge } from '@/components/UI/Badge';
 import { 
-  Store, Plus, ArrowUpLeft, ArrowDownRight, 
-  MessageSquare, UserCheck, ShieldAlert, BarChart3,
+  Store, Plus,
+  MessageSquare, UserCheck, BarChart3,
   Calendar, Layers, MoreVertical
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export default function MerchantPortal() {
-  const [activeTab, setActiveTab] = useState<'ads' | 'orders' | 'settings'>('ads');
+  const [activeTab, setActiveTab] = useState<'ads' | 'orders' | 'settings' | 'analytics'>('ads');
 
   return (
     <div className="p-6 max-w-7xl mx-auto w-full space-y-8">
@@ -66,7 +66,7 @@ export default function MerchantPortal() {
         ].map((tab) => (
           <button
             key={tab.id}
-            onClick={() => setActiveTab(tab.id as any)}
+            onClick={() => setActiveTab(tab.id as 'ads' | 'orders' | 'settings' | 'analytics')}
             className={cn(
               "flex items-center gap-2 pb-4 text-sm font-bold transition-all border-b-2",
               activeTab === tab.id ? "text-accent border-accent" : "text-textSecondary border-transparent hover:text-textPrimary"

@@ -1,0 +1,211 @@
+﻿
+> paynax@0.1.0 build
+> next build
+
+  Γû▓ Next.js 14.2.15
+  - Environments: .env
+
+   Creating an optimized production build ...
+ Γ£ô Compiled successfully
+   Linting and checking validity of types ...
+node.exe : 
+At line:1 char:1
++ & "C:\Program 
+Files\nodejs/node.exe" "C:
+\Users\USER\AppData\Roamin
+g\n ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (:  
+  String) [], RemoteExc   
+ eption
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+Failed to compile.
+
+./src/app/(main)/merchant/
+page.tsx
+7:16  Error: 
+'ArrowUpLeft' is defined 
+but never used.  @typescri
+pt-eslint/no-unused-vars
+7:29  Error: 
+'ArrowDownRight' is 
+defined but never used.  @
+typescript-eslint/no-unuse
+d-vars
+8:29  Error: 
+'ShieldAlert' is defined 
+but never used.  @typescri
+pt-eslint/no-unused-vars
+69:51  Error: Unexpected 
+any. Specify a different 
+type.  @typescript-eslint/
+no-explicit-any
+
+./src/app/(main)/notificat
+ions/page.tsx
+6:57  Error: 'Gift' is 
+defined but never used.  @
+typescript-eslint/no-unuse
+d-vars
+6:69  Error: 'Filter' is 
+defined but never used.  @
+typescript-eslint/no-unuse
+d-vars
+83:47  Error: Unexpected 
+any. Specify a different 
+type.  @typescript-eslint/
+no-explicit-any
+
+./src/app/(main)/p2p/page.
+tsx
+7:10  Error: 'Search' is 
+defined but never used.  @
+typescript-eslint/no-unuse
+d-vars
+71:22  Error: 
+'setActiveFiat' is 
+assigned a value but 
+never used.  @typescript-e
+slint/no-unused-vars
+
+./src/app/(main)/settings/
+page.tsx
+3:16  Error: 'CardHeader' 
+is defined but never 
+used.  @typescript-eslint/
+no-unused-vars
+3:28  Error: 'CardTitle' 
+is defined but never 
+used.  @typescript-eslint/
+no-unused-vars
+3:39  Error: 
+'CardContent' is defined 
+but never used.  @typescri
+pt-eslint/no-unused-vars
+9:10  Error: 'Moon' is 
+defined but never used.  @
+typescript-eslint/no-unuse
+d-vars
+9:16  Error: 'Smartphone' 
+is defined but never 
+used.  @typescript-eslint/
+no-unused-vars
+9:28  Error: 'Mail' is 
+defined but never used.  @
+typescript-eslint/no-unuse
+d-vars
+29:56  Error: Unexpected 
+any. Specify a different 
+type.  @typescript-eslint/
+no-explicit-any
+151:106  Error: `'` can 
+be escaped with `&apos;`, 
+`&lsquo;`, `&#39;`, 
+`&rsquo;`.  react/no-unesc
+aped-entities
+
+./src/app/(main)/spot/page
+.tsx
+7:23  Error: 
+'ArrowUpRight' is defined 
+but never used.  @typescri
+pt-eslint/no-unused-vars
+7:37  Error: 
+'ArrowDownRight' is 
+defined but never used.  @
+typescript-eslint/no-unuse
+d-vars
+8:10  Error: 'cn' is 
+defined but never used.  @
+typescript-eslint/no-unuse
+d-vars
+
+./src/app/(main)/wallet/pa
+ge.tsx
+4:16  Error: 'CardHeader' 
+is defined but never 
+used.  @typescript-eslint/
+no-unused-vars
+4:28  Error: 'CardTitle' 
+is defined but never 
+used.  @typescript-eslint/
+no-unused-vars
+4:39  Error: 
+'CardContent' is defined 
+but never used.  @typescri
+pt-eslint/no-unused-vars
+
+./src/app/admin/layout.tsx
+7:3  Error: 
+'CheckCircle2' is defined 
+but never used.  @typescri
+pt-eslint/no-unused-vars
+7:17  Error: 'CreditCard' 
+is defined but never 
+used.  @typescript-eslint/
+no-unused-vars
+7:29  Error: 
+'MessageSquare' is 
+defined but never used.  @
+typescript-eslint/no-unuse
+d-vars
+
+./src/app/admin/page.tsx
+3:16  Error: 'CardHeader' 
+is defined but never 
+used.  @typescript-eslint/
+no-unused-vars
+3:28  Error: 'CardTitle' 
+is defined but never 
+used.  @typescript-eslint/
+no-unused-vars
+3:39  Error: 
+'CardContent' is defined 
+but never used.  @typescri
+pt-eslint/no-unused-vars
+
+./src/components/Trading/O
+rderBook.tsx
+3:10  Error: 'cn' is 
+defined but never used.  @
+typescript-eslint/no-unuse
+d-vars
+
+./src/components/Trading/O
+rderEntry.tsx
+5:10  Error: 
+'GraduationCap' is 
+defined but never used.  @
+typescript-eslint/no-unuse
+d-vars
+
+./src/components/Trading/T
+radingChart.tsx
+3:34  Error: 'IChartApi' 
+is defined but never 
+used.  @typescript-eslint/
+no-unused-vars
+3:45  Error: 'ISeriesApi' 
+is defined but never 
+used.  @typescript-eslint/
+no-unused-vars
+11:27  Error: Unexpected 
+any. Specify a different 
+type.  @typescript-eslint/
+no-explicit-any
+38:36  Error: Unexpected 
+any. Specify a different 
+type.  @typescript-eslint/
+no-explicit-any
+
+info  - Need to disable 
+some ESLint rules? Learn 
+more here: https://nextjs.
+org/docs/basic-features/es
+lint#disabling-rules

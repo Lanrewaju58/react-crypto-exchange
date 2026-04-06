@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Card } from '@/components/UI/Card';
 import { Badge } from '@/components/UI/Badge';
 import { Button } from '@/components/UI/Button';
-import { Bell, ShieldCheck, ArrowRightLeft, CreditCard, Gift, Info, Filter, Trash2, CheckSquare } from 'lucide-react';
+import { Bell, ShieldCheck, ArrowRightLeft, CreditCard, Info, Trash2, CheckSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 // Mock Notifications
@@ -55,7 +55,7 @@ const mockNotifications = [
 ];
 
 export default function NotificationsPage() {
-  const [activeTab, setActiveTab] = useState<'all' | 'unread' | 'system'>('all');
+  const [activeTab, setActiveTab] = useState<'all' | 'unread' | 'system' | 'p2p' | 'security'>('all');
 
   return (
     <div className="p-6 max-w-4xl mx-auto w-full space-y-8">
@@ -80,7 +80,7 @@ export default function NotificationsPage() {
          {['all', 'unread', 'system', 'p2p', 'security'].map((t) => (
            <button
              key={t}
-             onClick={() => setActiveTab(t as any)}
+             onClick={() => setActiveTab(t as 'all' | 'unread' | 'system' | 'p2p' | 'security')}
              className={cn(
                "pb-4 text-xs font-bold uppercase tracking-widest px-1 transition-all border-b-2",
                activeTab === t ? "text-accent border-accent" : "text-textSecondary border-transparent hover:text-textPrimary"

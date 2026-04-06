@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
-import { createChart, ColorType, IChartApi, ISeriesApi, CandlestickData, Time } from 'lightweight-charts';
+import { createChart, ColorType, IChartApi, CandlestickData, Time } from 'lightweight-charts';
 
 /**
  * Advanced Candlestick Chart for PayNa Spot Trading.
@@ -8,7 +8,7 @@ import { createChart, ColorType, IChartApi, ISeriesApi, CandlestickData, Time } 
  */
 export default function TradingChart() {
   const chartContainerRef = useRef<HTMLDivElement>(null);
-  const chartRef = useRef<any>(null);
+  const chartRef = useRef<IChartApi | null>(null);
 
   useEffect(() => {
     if (!chartContainerRef.current) return;
@@ -35,6 +35,7 @@ export default function TradingChart() {
       },
     });
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const candleSeries = (chart as any).addCandlestickSeries({
       upColor: '#0ecb81',
       downColor: '#f6465d',

@@ -3,8 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { 
   BarChart3, Users, Store, ShieldAlert, 
-  Settings, LogOut, Search, Bell, Menu, LayoutDashboard,
-  CheckCircle2, CreditCard, MessageSquare
+  Settings, LogOut, Search, Bell, Menu, LayoutDashboard
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 

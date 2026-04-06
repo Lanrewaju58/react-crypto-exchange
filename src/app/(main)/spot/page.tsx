@@ -4,8 +4,7 @@ import TradingChart from '@/components/Trading/TradingChart';
 import OrderBook from '@/components/Trading/OrderBook';
 import TradeHistory from '@/components/Trading/TradeHistory';
 import OrderEntry from '@/components/Trading/OrderEntry';
-import { ChevronDown, ArrowUpRight, ArrowDownRight, Activity } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { ChevronDown, Activity } from 'lucide-react';
 
 export default function SpotTradingPage() {
   return (
